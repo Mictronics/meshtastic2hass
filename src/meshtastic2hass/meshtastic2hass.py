@@ -99,7 +99,7 @@ def onReceiveTelemetry(packet, interface, topic=pub.AUTO_TOPIC):
             )
 
         mqtt.publish(
-            mqttTopic, json.dumps(jsonObj, separators=(",", ":")), qos=1
+            mqttTopic, json.dumps(jsonObj, separators=(",", ":")), qos=1, retain=True
         ).wait_for_publish(1)
     # Publish telemetry as sensor topics
     jsonObj.clear()
@@ -176,7 +176,7 @@ def onReceivePosition(packet, interface, topic=pub.AUTO_TOPIC):
     jsonObj["json_attributes_topic"] = f"{topicPrefix}/{fromId}/attributes"
     jsonObj["source_type"] = "gps"
     mqtt.publish(
-        mqttTopic, json.dumps(jsonObj, separators=(",", ":")), qos=1
+        mqttTopic, json.dumps(jsonObj, separators=(",", ":")), qos=1, retain=True
     ).wait_for_publish(1)
     # Publish position payload for device tracker in attributes topic
     jsonObj.clear()
@@ -237,7 +237,7 @@ def onReceiveText(packet, interface, topic=pub.AUTO_TOPIC):
         jsonObj["mode"] = "text"
         jsonObj["icon"] = "mdi:message-text"
         mqtt.publish(
-            mqttTopic, json.dumps(jsonObj, separators=(",", ":")), qos=1
+            mqttTopic, json.dumps(jsonObj, separators=(",", ":")), qos=1, retain=True
         ).wait_for_publish(1)
         # Publish received text in corresponding channel entity in attributes topic
         jsonObj.clear()
@@ -275,7 +275,7 @@ async def publishChannelConfig():
             jsonObj["mode"] = "text"
             jsonObj["icon"] = "mdi:message-text"
             mqtt.publish(
-                mqttTopic, json.dumps(jsonObj, separators=(",", ":")), qos=1
+                mqttTopic, json.dumps(jsonObj, separators=(",", ":")), qos=1, retain=True
             ).wait_for_publish(1)
 
     except Exception as ex:
